@@ -1,0 +1,17 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: mysql-pod
+  namespace: mysql
+spec:
+  containers:
+    - name: mysql
+      image: mysql:5.7
+      ports:
+        - containerPort: 3306
+   # means  any container with taint as prod key shoudl be scheduled on this node
+  toleration:
+    - key: "prod"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"

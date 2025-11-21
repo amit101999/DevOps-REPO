@@ -1,0 +1,15 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: nginx-service
+  namespace: nginx
+spec:
+  selector:
+    app: nginx
+  ports:
+    - protocol: TCP
+    # expose the service on port 80 of the cluster
+      port: 80
+      # host post 8080 will be mapped to container port 80
+      targetPort: 80
+  type: ClusterIP

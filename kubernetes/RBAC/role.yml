@@ -1,0 +1,14 @@
+kind: Role
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: nginx-manager
+  namespace: nginx
+rules:
+# different groups hote hai like "" means api/v1 , v1, apps, batch, extensions etc
+# for more info refer https://kubernetes.io/docs/reference/kubectl/cheatsheet 
+# ["*"] means all 
+   - apiGroups: ["", "apps", "batch", ]
+     resources: ["pods"] # "deployments", "services", ]
+     verbs: ["list", "watch", "create", "apply", "delete", ]
+  # this means user can do anything with pods, deployments and services in nginx namespace
+  #now if we give resources pods only pods can be get , delete ,e watch etc

@@ -1,0 +1,9 @@
+kind: DevopsBatch
+apiVersion: devopsgrp.com/v1
+metadata:
+  name: my-devops
+spec:
+  name: devops-yt
+  duration: 3-months
+  platform: online webiste
+  mode: live

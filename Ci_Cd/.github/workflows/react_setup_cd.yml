@@ -1,0 +1,34 @@
+name: "CD pipeline"
+
+on: 
+    workflow_run:
+        workflows: ["simple react CI piple line"]
+        types:
+            - completed
+
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+        environment: production
+
+        steps:
+            - name: "setup node js"
+              uses : actions/setup-node@v4
+              with:
+                node-version: '21'
+
+            - name: "install vercel Cli"
+              run: npm install vercel
+
+            - name: "Download the build"
+              uses: actions/download-artifact@v4
+              with:
+                name: build
+                run-id: ${{ github.event.workflow_run.id }}
+                github-token: ${{ secrets.token }}
+
+
+            - name: "deploy to vercel"
+              run: vercel --prod --token=${{ secrets.VERCEL_TOKEN }} -- confirm --name=cicidproject
+            #   VERCEL_TOKEN is a a token name uploaded on github taken from vercel 
+               

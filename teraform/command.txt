@@ -1,0 +1,6 @@
+#installation of teraform in remote server (Ec2)
+
+
+
+#installa of teraform
+

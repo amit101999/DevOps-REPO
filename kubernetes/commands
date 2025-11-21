@@ -1,0 +1,142 @@
+install kubernetes form kubernetes website 
+#there are many ways to create cluster kind , kubeadm , minikube , k3s , microk8s , etc
+#here we
+install kind - means -  kubernetes inside docker
+
+#get all node
+kubeclt get nodes
+
+
+#create namespace
+kubectl apply -f namespace.yml
+
+#then run
+kind create cluster --config=config_file_path --name=cluster_name
+#example
+kind create cluster --config=./kubernetes/cluster.yml --name=mycluster
+
+#to delete cluster
+kind delete cluster --name=mycluster
+
+#to delete namespace
+kubectl delete ns <mynamespace>
+
+#to delete pod in specific namespace
+kubeclt delete pod <pod_name> -n <namespace name>
+
+kubectl cluster-info --context kind-mycluster
+#to get nodes
+kubectl get nodes
+#to get pods in all namespaces
+kubectl get pods -A
+#to get pods in mynamespace namespaces
+kubectl get pods -n mynamespace
+#get pods in default namespace
+kubectl get pods
+
+# this will create a pod with given image
+kubeclt run <pod_name> --image=<image_name>
+kubeclt run <pod_name> --image=<image_name> -n <namespace name>
+
+#to get services in specific namespace
+kubectl get svc -n <namespace name>
+
+#to get all resources in specific namespace
+kubectl describe node <node name>
+
+#describe specific pod in specific namespace
+kubectl describe pod/   <pod name> -n <namespace name>
+
+#create deployment
+kubectl appy -f <deployment file path>
+
+#scale deployment
+kubectl deployments scale <deployment name> --replicas=<number of replicas> -n <namespace name>
+
+#rollout update image of deployment 
+kubeclt set image deployment/<deployment name> <container name>=<new image> -n <namespace name>
+
+#create replica set
+kubectl apply -f <replica set file path>
+
+#to delete deployment
+kubectl delete deployment <deployment name> 
+#or 
+kubectl delete -f <file path>
+
+#to delete replica set
+kubectl delete rs <replica set name>
+#or
+kubectl delete -f <file path>
+
+#get all services in all namespaces, pods ,deployments,
+kubectl get all - n <namespace name>
+
+#
+kubctl port-forward service/<service name> <local port>:<service port> -n <namespace name> --address=IP
+
+#get all services, caonatiners, volumes
+kubeclt get svc -n <namespace>
+
+#delete statefulset
+kubectl delete statefulset/mysql-statefullset -n mysql
+
+# run a conatainer or pods 
+kubectl exec -it mysql-statefullset-0 -n mysql -- bash
+kubectl exec -it pod/<pod name> -n <namespace name> -- bash
+#delete the pod 
+kubectl delete pod  mysql-statefullset-0 -n mysql
+
+#taint node - to make node taint so that no pod will be scheduled on that node
+kubectl taint nodes <node name> key=value:NoSchedule
+kubectl taint nodes <node name> key=value:NoSchedule-
+
+# to get  description of service
+kubectl  describe  svc apache-service -n apache
+
+#create hpa - horizontal pod autoscaler
+kubectl apply -f hpa.yml
+
+#to get hpa - horizontal pod autoscaler
+kubectl get hpa -n apache
+
+# RBAC - role based access control
+#check who am i
+kubectl auth whoami
+
+#can i get pods
+kubectl auth can-i get pods
+
+#can i get pods in specific namespace
+kubectl auth can-i get pods -n <namespace name>
+#same goes for deployment, services, replicaset, statefulset, daemonset
+
+# get role in namespace
+kubectl get role -n <namespace name>
+
+# bind role to user
+kubectl apply -f rolebinding.yml
+
+#get service account
+kubectl get sa -n <namespace name>
+# or
+kubectl get serviceaccount -n <namespace name>
+
+
+#can we get pod with sepecific service account name
+ kubectl auth can-i get pods -n nginx --as=<service_account name>
+
+ #get role binding
+ kubectl get rolebinding -n nginx
+
+ #to get cluster role
+ kubeclt get clusterrole -n nginx
+
+ #custome resource defination
+ kubectl get crd
+
+ #get logs of pods
+ kubecltl get logs <pod name>
+
+ #get logs of conatiner of pod
+ kubecltl  log <pod name > -c <conatainer name>

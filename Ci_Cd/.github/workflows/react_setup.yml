@@ -1,0 +1,36 @@
+name: "simple react CI piple line"
+on:
+   push:
+        branches:
+            - test
+            - master
+jobs:
+   build-and-test:
+        runs-on: ubuntu-latest
+
+        steps:
+           - name: "setup node js"
+             uses: actions/setup-node@v4
+             with:
+               node-version: '21'
+
+           - name: "check node version"
+             run: node --version
+            
+           - name: "clone repository"
+             uses: actions/checkout@v2
+
+           - name: "chnage directory"
+             run: cd ./react_setup/mypro
+             
+           - name: "install dependencies"
+             run: npm install
+            
+           - name: "build repository"
+             run : npm run build
+
+           - name: "upload build"
+             uses: actions/upload-artifacts@v4
+             with:
+                name: build
+                path: dist

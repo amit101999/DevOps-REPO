@@ -1,0 +1,34 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: chatapp-ingress
+  namespace: chat-app
+  labels:
+    name: chatapp-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target:
+spec:
+  rules:
+  - host: localhost
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/"
+        # here backend means in ingress where to router in backend this is not the backend 
+        # we talk about this is only for ingress
+        # means this will route to show out frontend service
+        backend:
+          service:
+            name: frontend
+            port: 
+              number: 80
+      - pathType: Prefix
+        path: "/api"
+        # here backend means in ingress where to router in backend this is not the backend 
+        # we talk about this is only for ingress
+        # means this will route to show out frontend service
+        backend:
+          service:
+            name: backend
+            port: 
+              number: 50001

@@ -1,0 +1,36 @@
+kind: CustomResourceDefinition
+apiVersion: apiextensions.k8s.io/v1
+metadata:
+  name: devopsbatches.devopsgrp.com
+spec: 
+  group: devopsgrp.com
+  names:
+    plural: devopsbatches
+    singular: devopsbatch
+    kind: DevopsBatch
+    shortNames: 
+      - devops
+  scope: Namespaced
+  versions:
+    - name: v1
+      served: true
+      storage: true
+      schema: 
+        openAPIV3Schema:
+          type: object
+          properties: 
+            spec:
+              type: object
+              properties: 
+                name:
+                  type: string
+                  description: "this will be the name of batch"
+                duration:
+                  type: string 
+                  description: "this will be duration"
+                mode:
+                  type: string
+                  description: "mode of course"
+                platform:
+                  type: string
+                  description: "this is platform of the batch"
